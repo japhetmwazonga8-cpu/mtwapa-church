@@ -1,0 +1,273 @@
+type html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <mete name="description"content="Mtwapa Methodist Church in Mtwapa.Jion our servise, register as a member and be part of our church fa,ily."></mete>
+  <meta name="theme-color" content="#24493d">
+  <title>Mtwapa Methodist Church-A place to belong</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✝</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top">✝ Mtwapa Methodist Church</a>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch dark or light mode">🌓</button>
+      <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">☰</button>
+    </div>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#live">Live</a>
+      <a href="#bible">Bible</a>
+      <a href="#sermons">Sermons</a>
+      <a href="#join">Join us</a>
+      <a href="#community">Community</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="hero" id="top">
+      <h1>A place to belong.</h1>
+      <p>Come as you are. Worship with us, grow in faith, and connect with our church family.</p>
+      <div class="countdown-box" aria-live="polite">
+        <span class="countdown-label">Next service: <strong id="nextServiceName">…</strong></span>
+        <span class="countdown" id="countdown">--</span>
+      </div>
+      <a class="btn" href="#join">Register for a service</a>
+      <a class="btn btn-ghost" href="#services">See all services</a>
+    </div>
+
+    <section id="services" class="reveal">
+      <h2>Church services</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Sunday Morning Worship</h3>
+          <p class="time">Sunday · 8:30 AM</p>
+          <p>Worship, a Bible message, and a warm welcome.</p>
+        </article>
+        <article class="card">
+          <h3>Family Service</h3>
+          <p class="time">Sunday · 10:30 AM</p>
+          <p>A joyful gathering for the whole family.</p>
+        </article>
+        <article class="card">
+          <h3>Midweek Fellowship</h3>
+          <p class="time">Wednesday · 6:00 PM</p>
+          <p>Prayer, friendship, and time in Scripture.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="verse" class="reveal">
+      <h2>Verse of the day</h2>
+      <blockquote class="verse">
+        <p id="verseText"></p>
+        <cite id="verseRef"></cite>
+      </blockquote>
+    </section>
+
+    <section id="live" class="reveal">
+      <h2>Live service &amp; video calls</h2>
+      <div class="forms">
+        <div class="card">
+          <h3>Join the live service</h3>
+          <p>Worship with us online, wherever you are.</p>
+          <a class="btn" id="liveServiceBtn" href="#" target="_blank" rel="noopener noreferrer">Join live service</a>
+          <p class="message" id="liveServiceNote"></p>
+        </div>
+
+        <form id="callForm" novalidate>
+          <h3>Video call room</h3>
+          <p>Start a prayer, Bible study or fellowship call, or join one with a room code.</p>
+
+          <label for="callName">Your name</label>
+          <input id="callName" required minlength="2" autocomplete="name" placeholder="Your name">
+
+          <label for="roomCode">Room code (leave empty to start a new room)</label>
+          <input id="roomCode" autocomplete="off" placeholder="e.g. grace-k4x92a">
+
+          <button type="submit">Start / join call</button>
+          <p class="message" id="callMessage" role="status" aria-live="polite"></p>
+
+          <div id="callShare" hidden>
+            <p class="share-link">Room link: <a id="shareLink" href="#" target="_blank" rel="noopener noreferrer"></a></p>
+            <div class="verse-actions">
+              <button type="button" id="copyLinkBtn">Copy link</button>
+              <a class="btn" id="waLink" href="#" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="bible" class="reveal">
+      <h2>Bible verse finder</h2>
+      <form id="verseForm" novalidate>
+        <label for="verseRefInput">Verse (e.g. John 3:16 or Psalm 23:1-4)</label>
+        <input id="verseRefInput" autocomplete="off" placeholder="John 3:16">
+
+        <label for="verseVersion">Translation</label>
+        <select id="verseVersion">
+          <option value="web">WEB (World English Bible)</option>
+          <option value="kjv">KJV (King James)</option>
+          <option value="asv">ASV (American Standard)</option>
+          <option value="bbe">BBE (Bible in Basic English)</option>
+        </select>
+
+        <label for="verseName">Your name (needed to share to the community)</label>
+        <input id="verseName" autocomplete="name" placeholder="Your name">
+
+        <button type="submit">Find verse</button>
+        <p class="message" id="verseMessage" role="status" aria-live="polite"></p>
+      </form>
+
+      <blockquote class="verse found-verse" id="verseResult" hidden>
+        <p id="foundText"></p>
+        <cite id="foundRef"></cite>
+        <div class="verse-actions">
+          <button type="button" id="shareCommunityBtn">Post to community</button>
+          <button type="button" id="shareWhatsAppBtn">Share on WhatsApp</button>
+          <button type="button" id="copyVerseBtn">Copy</button>
+        </div>
+      </blockquote>
+    </section>
+
+    <section id="sermons" class="reveal">
+      <h2>Sermons</h2>
+      <div id="sermonPlayer"></div>
+      <div class="cards" id="sermonList"></div>
+    </section>
+
+    <section id="join" class="reveal">
+      <h2>Join our church family</h2>
+      <div class="forms">
+        <form id="memberForm" novalidate>
+          <h3>Member registration</h3>
+
+          <label for="memberName">Full name</label>
+          <input id="memberName" name="name" required minlength="2" autocomplete="name" placeholder="Your name">
+
+          <label for="memberEmail">Email</label>
+          <input id="memberEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+
+          <label for="memberPhone">Phone / WhatsApp (optional)</label>
+          <input id="memberPhone" name="phone" type="tel" autocomplete="tel" placeholder="+254 7XX XXX XXX">
+
+          <label for="memberInterest">I am interested in</label>
+          <select id="memberInterest" name="interest">
+            <option>Becoming a member</option>
+            <option>Visiting a service</option>
+            <option>Joining a small group</option>
+            <option>Volunteering</option>
+          </select>
+
+          <button type="submit">Register</button>
+          <p class="message" id="memberMessage" role="status" aria-live="polite"></p>
+        </form>
+
+        <form id="visitForm" novalidate>
+          <h3>Register for a service</h3>
+
+          <label for="visitorName">Your name</label>
+          <input id="visitorName" name="name" required minlength="2" autocomplete="name" placeholder="Your name">
+
+          <label for="service">Choose a service</label>
+          <select id="service" name="service"></select>
+
+          <label for="guests">Number of people (including you)</label>
+          <input id="guests" name="guests" type="number" min="1" max="10" value="1" required>
+
+          <button type="submit">Register my visit</button>
+          <p class="message" id="visitMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="community" class="reveal">
+      <h2>Share and talk together</h2>
+      <form id="postForm" novalidate>
+        <h3>Write something</h3>
+
+        <label for="postType">Type</label>
+        <select id="postType" name="type">
+          <option>Bible reflection</option>
+          <option>Community message</option>
+          <option>Prayer request</option>
+          <option>Short sermon</option>
+          <option>Bible verse</option>
+        </select>
+
+        <label for="postName">Your name</label>
+        <input id="postName" name="name" required minlength="2" placeholder="Your name">
+
+        <label for="postText">Your message</label>
+        <textarea id="postText" name="text" required minlength="3" maxlength="500" placeholder="Share what is on your heart"></textarea>
+        <small class="counter"><span id="charCount">0</span>/500</small>
+
+        <button type="submit">Post</button>
+        <p class="message" id="postMessage" role="status" aria-live="polite"></p>
+      </form>
+
+      <h3>Recent posts</h3>
+      <div class="filters" role="group" aria-label="Filter posts">
+        <button type="button" class="chip active" data-filter="all">All</button>
+        <button type="button" class="chip" data-filter="Bible reflection">Reflections</button>
+        <button type="button" class="chip" data-filter="Community message">Messages</button>
+        <button type="button" class="chip" data-filter="Prayer request">Prayer requests</button>
+        <button type="button" class="chip" data-filter="Short sermon">Sermons</button>
+        <button type="button" class="chip" data-filter="Bible verse">Verses</button>
+      </div>
+      <div id="posts" aria-live="polite"></div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <h2>Contact us</h2>
+      <div class="card">
+        <p>📍 Add your church address here</p>
+        <p>📞 Add your phone number here</p>
+        <p>✉️ Add your church email here</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mtwapa Methodist Church · Sunday worship at 8:30 AM and 10:30 AM</p>
+    <p>© <span id="year"></span> · <button type="button" class="link-btn" id="adminOpen">Admin</button></p>
+  </footer>
+
+  <dialog id="adminDialog">
+    <div class="dialog-head">
+      <h2>Admin panel</h2>
+      <button type="button" class="icon-btn" id="adminClose" aria-label="Close admin panel">✕</button>
+    </div>
+
+    <form id="pinForm" novalidate>
+      <label for="pinInput">Enter admin PIN</label>
+      <input id="pinInput" type="password" inputmode="numeric" autocomplete="off">
+      <button type="submit">Unlock</button>
+      <p class="message" id="pinMessage" role="alert"></p>
+    </form>
+
+    <div id="adminContent" hidden>
+      <div class="admin-actions">
+        <button type="button" id="exportMembers">Export members (CSV)</button>
+        <button type="button" id="exportVisits">Export visits (CSV)</button>
+        <button type="button" id="clearAll" class="danger">Clear all data</button>
+      </div>
+      <h3>Members (<span id="memberCount">0</span>)</h3>
+      <div class="table-wrap"><table id="memberTable"></table></div>
+      <h3>Service registrations (<span id="visitCount">0</span>)</h3>
+      <div class="table-wrap"><table id="visitTable"></table></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
