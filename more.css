@@ -1,0 +1,17 @@
+/* Styles for the About, Events, Announcements and Give sections */
+
+.pastor-photo {
+  display: block;
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 0 0.75rem;
+}
+
+.card .para { margin: 0 0 0.75rem; line-height: 1.6; }
+.card ul.beliefs { margin: 0; padding-left: 1.25rem; line-height: 1.7; }
+.card .give-line { margin: 0.25rem 0; font-size: 1.05rem; }
+.card .give-line strong { font-size: 1.15rem; }
+.card .give-safe { margin-top: 0.75rem; font-size: 0.9rem; opacity: 0.8; }
+.card .copy-btn { margin-top: 0.5rem; }

@@ -1,19 +1,26 @@
-type html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <mete name="description"content="Mtwapa Methodist Church in Mtwapa.Jion our servise, register as a member and be part of our church fa,ily."></mete>
+  <meta name="description" content="Mtwapa Methodist Church in Mtwapa. Join our service, register as a member and be part of our church family.">
   <meta name="theme-color" content="#24493d">
-  <title>Mtwapa Methodist Church-A place to belong</title>
+  <title>Mtwapa Methodist Church - A place to belong</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✝</text></svg>">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extra.css">
+  <link rel="stylesheet" href="more.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
+    <div class="call-banner" id="callBanner" hidden>
+      <span class="dot"></span>
+      <strong id="bannerTitle">Church call</strong>
+      <span>is live now</span>
+      <button type="button" id="bannerJoin">Join now</button>
+    </div>
     <a class="brand" href="#top">✝ Mtwapa Methodist Church</a>
     <div class="header-actions">
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch dark or light mode">🌓</button>
@@ -21,14 +28,20 @@ type html>
     </div>
     <nav id="mainNav" aria-label="Main navigation">
       <a href="#services">Services</a>
+      <a href="#events">Events</a>
+      <a href="#announcements">Announcements</a>
       <a href="#live">Live</a>
       <a href="#bible">Bible</a>
       <a href="#sermons">Sermons</a>
+      <a href="#about">About us</a>
       <a href="#join">Join us</a>
+      <a href="#give">Give</a>
       <a href="#community">Community</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
+
+  <div class="announce" id="announceBar" hidden></div>
 
   <main id="main">
     <div class="hero" id="top">
@@ -44,26 +57,20 @@ type html>
 
     <section id="services" class="reveal">
       <h2>Church services</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Sunday Morning Worship</h3>
-          <p class="time">Sunday · 8:30 AM</p>
-          <p>Worship, a Bible message, and a warm welcome.</p>
-        </article>
-        <article class="card">
-          <h3>Family Service</h3>
-          <p class="time">Sunday · 10:30 AM</p>
-          <p>A joyful gathering for the whole family.</p>
-        </article>
-        <article class="card">
-          <h3>Midweek Fellowship</h3>
-          <p class="time">Wednesday · 6:00 PM</p>
-          <p>Prayer, friendship, and time in Scripture.</p>
-        </article>
-      </div>
+      <div class="cards" id="serviceCards"></div>
     </section>
 
-    <section id="verse" class="reveal">
+    <section id="events" class="reveal" hidden>
+      <h2>Church events</h2>
+      <div class="cards" id="eventCards"></div>
+    </section>
+
+    <section id="announcements" class="reveal" hidden>
+      <h2>Announcements</h2>
+      <div class="cards" id="announceCards"></div>
+    </section>
+
+    <section id="verse" class="reveal" hidden>
       <h2>Verse of the day</h2>
       <blockquote class="verse">
         <p id="verseText"></p>
@@ -77,31 +84,15 @@ type html>
         <div class="card">
           <h3>Join the live service</h3>
           <p>Worship with us online, wherever you are.</p>
-          <a class="btn" id="liveServiceBtn" href="#" target="_blank" rel="noopener noreferrer">Join live service</a>
+          <a class="btn" id="liveServiceBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>Join live service</a>
           <p class="message" id="liveServiceNote"></p>
         </div>
 
-        <form id="callForm" novalidate>
-          <h3>Video call room</h3>
-          <p>Start a prayer, Bible study or fellowship call, or join one with a room code.</p>
-
-          <label for="callName">Your name</label>
-          <input id="callName" required minlength="2" autocomplete="name" placeholder="Your name">
-
-          <label for="roomCode">Room code (leave empty to start a new room)</label>
-          <input id="roomCode" autocomplete="off" placeholder="e.g. grace-k4x92a">
-
-          <button type="submit">Start / join call</button>
-          <p class="message" id="callMessage" role="status" aria-live="polite"></p>
-
-          <div id="callShare" hidden>
-            <p class="share-link">Room link: <a id="shareLink" href="#" target="_blank" rel="noopener noreferrer"></a></p>
-            <div class="verse-actions">
-              <button type="button" id="copyLinkBtn">Copy link</button>
-              <a class="btn" id="waLink" href="#" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
-            </div>
-          </div>
-        </form>
+        <div class="card">
+          <h3 id="callCardTitle">Church call</h3>
+          <p id="callCardText"></p>
+          <button type="button" id="joinCallBtn" hidden>Join the call</button>
+        </div>
       </div>
     </section>
 
@@ -143,6 +134,11 @@ type html>
       <div class="cards" id="sermonList"></div>
     </section>
 
+    <section id="about" class="reveal" hidden>
+      <h2>About us</h2>
+      <div class="cards" id="aboutContent"></div>
+    </section>
+
     <section id="join" class="reveal">
       <h2>Join our church family</h2>
       <div class="forms">
@@ -167,6 +163,7 @@ type html>
           </select>
 
           <button type="submit">Register</button>
+          <small class="counter">By registering, you allow our church leaders to contact you.</small>
           <p class="message" id="memberMessage" role="status" aria-live="polite"></p>
         </form>
 
@@ -186,6 +183,11 @@ type html>
           <p class="message" id="visitMessage" role="status" aria-live="polite"></p>
         </form>
       </div>
+    </section>
+
+    <section id="give" class="reveal" hidden>
+      <h2>Give</h2>
+      <div class="cards" id="givingContent"></div>
     </section>
 
     <section id="community" class="reveal">
@@ -227,47 +229,197 @@ type html>
 
     <section id="contact" class="reveal">
       <h2>Contact us</h2>
-      <div class="card">
-        <p>📍 Add your church address here</p>
-        <p>📞 Add your phone number here</p>
-        <p>✉️ Add your church email here</p>
-      </div>
+      <div class="card" id="contactCard"></div>
     </section>
   </main>
 
   <footer>
-    <p>Mtwapa Methodist Church · Sunday worship at 8:30 AM and 10:30 AM</p>
-    <p>© <span id="year"></span> · <button type="button" class="link-btn" id="adminOpen">Admin</button></p>
+    <p>Mtwapa Methodist Church</p>
+    <p>© <span id="year"></span> · <button type="button" class="link-btn" id="adminOpen">Leaders</button></p>
   </footer>
 
+  <!-- Video call window (opens when a member taps Join) -->
+  <div class="call-overlay" id="callOverlay" hidden>
+    <div class="call-bar">
+      <strong id="callOverlayTitle">Church call</strong>
+      <span>
+        <a class="btn" id="callNewTab" href="about:blank" target="_blank" rel="noopener noreferrer">Open in new tab</a>
+        <button type="button" id="callLeave">Leave call</button>
+      </span>
+    </div>
+    <iframe id="callFrame" title="Church video call" src="about:blank"
+            allow="camera; microphone; fullscreen; display-capture; autoplay"></iframe>
+  </div>
+
+  <!-- Leaders panel -->
   <dialog id="adminDialog">
     <div class="dialog-head">
-      <h2>Admin panel</h2>
-      <button type="button" class="icon-btn" id="adminClose" aria-label="Close admin panel">✕</button>
+      <h2>Leaders panel</h2>
+      <button type="button" class="icon-btn" id="adminClose" aria-label="Close leaders panel">✕</button>
     </div>
 
     <form id="pinForm" novalidate>
-      <label for="pinInput">Enter admin PIN</label>
-      <input id="pinInput" type="password" inputmode="numeric" autocomplete="off">
+      <label for="adminEmail" id="adminEmailLabel" hidden>Leader email</label>
+      <input id="adminEmail" type="email" autocomplete="username" hidden>
+
+      <label for="pinInput">Password</label>
+      <input id="pinInput" type="password" autocomplete="current-password">
+
       <button type="submit">Unlock</button>
       <p class="message" id="pinMessage" role="alert"></p>
     </form>
 
     <div id="adminContent" hidden>
-      <div class="admin-actions">
-        <button type="button" id="exportMembers">Export members (CSV)</button>
-        <button type="button" id="exportVisits">Export visits (CSV)</button>
-        <button type="button" id="clearAll" class="danger">Clear all data</button>
+      <p class="demo-note" id="demoNote" hidden>Demo mode: everything is saved on this device only. Connect Firebase so registrations from all members appear here.</p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="content">Content</button>
+        <button type="button" class="tab" data-tab="info">Church info</button>
+        <button type="button" class="tab" data-tab="events">Events</button>
+        <button type="button" class="tab" data-tab="calls">Calls</button>
+        <button type="button" class="tab" data-tab="posts">Posts</button>
+        <button type="button" class="tab" data-tab="people">People</button>
       </div>
-      <h3>Members (<span id="memberCount">0</span>)</h3>
-      <div class="table-wrap"><table id="memberTable"></table></div>
-      <h3>Service registrations (<span id="visitCount">0</span>)</h3>
-      <div class="table-wrap"><table id="visitTable"></table></div>
+
+      <!-- CONTENT -->
+      <div class="panel" id="tab-content">
+        <h3>Services</h3>
+        <div id="svcEditor"></div>
+        <button type="button" id="addSvc">+ Add service</button>
+
+        <h3>Sermons</h3>
+        <div id="sermEditor"></div>
+        <button type="button" id="addSerm">+ Add sermon</button>
+
+        <h3>Links and notices</h3>
+        <label for="adRoom">Video call room link (e.g. a Jitsi, Meet or Zoom link)</label>
+        <input id="adRoom" placeholder="https://meet.jit.si/MtwapaMethodistChurch">
+
+        <label for="adLive">Live service link (YouTube, Facebook, etc.)</label>
+        <input id="adLive" placeholder="https://youtube.com/...">
+
+        <label for="adAnnounce">Announcement bar (one line shown at the very top of the site)</label>
+        <input id="adAnnounce" placeholder="e.g. Harvest Sunday this week!">
+
+        <h3>Verse of the day</h3>
+        <label for="adVerseText">Verse text</label>
+        <textarea id="adVerseText"></textarea>
+        <label for="adVerseRef">Reference</label>
+        <input id="adVerseRef" placeholder="John 3:16">
+
+        <h3>Contact details</h3>
+        <label for="adAddress">Address</label>
+        <input id="adAddress" autocomplete="off">
+        <label for="adPhone">Phone</label>
+        <input id="adPhone" autocomplete="off">
+        <label for="adEmail">Email</label>
+        <input id="adEmail" autocomplete="off">
+
+        <button type="button" id="saveContent">Save changes</button>
+        <p class="message" id="contentMsg" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- CHURCH INFO: history, beliefs, pastor, giving -->
+      <div class="panel" id="tab-info" hidden>
+        <h3>Church history</h3>
+        <label for="adHistory">Our history (press Enter to start a new paragraph)</label>
+        <textarea id="adHistory" rows="6"></textarea>
+
+        <h3>What we believe</h3>
+        <label for="adBeliefs">Our beliefs (one belief per line)</label>
+        <textarea id="adBeliefs" rows="6"></textarea>
+
+        <h3>Pastor's profile</h3>
+        <label for="adPastorName">Name</label>
+        <input id="adPastorName" autocomplete="off" placeholder="e.g. Rev. John Mwangi">
+        <label for="adPastorTitle">Title (optional)</label>
+        <input id="adPastorTitle" autocomplete="off" placeholder="e.g. Senior Pastor">
+        <label for="adPastorPhoto">Photo (a link, or a file in your site folder such as images/pastor.jpg)</label>
+        <input id="adPastorPhoto" autocomplete="off" placeholder="images/pastor.jpg">
+        <label for="adPastorBio">About the pastor</label>
+        <textarea id="adPastorBio" rows="5"></textarea>
+
+        <h3>Giving and M-Pesa</h3>
+        <label for="adGiveType">How should people give?</label>
+        <select id="adGiveType">
+          <option value="paybill">Paybill (business number)</option>
+          <option value="till">Till number (Buy Goods)</option>
+          <option value="send">Send money to a phone number</option>
+        </select>
+        <label for="adGiveNumber">Paybill / Till / phone number</label>
+        <input id="adGiveNumber" autocomplete="off" inputmode="numeric">
+        <label for="adGiveAccount">Account number or reference (Paybill only, optional)</label>
+        <input id="adGiveAccount" autocomplete="off" placeholder="e.g. Tithe or Offering">
+        <label for="adGiveName">Name shown when paying (optional)</label>
+        <input id="adGiveName" autocomplete="off" placeholder="e.g. Mtwapa Methodist Church">
+        <label for="adGiveLink">Online giving link (optional, must start with https://)</label>
+        <input id="adGiveLink" autocomplete="off" placeholder="https://...">
+        <label for="adGiveNote">Extra message (optional)</label>
+        <textarea id="adGiveNote" rows="3" placeholder="e.g. Thank you for giving cheerfully."></textarea>
+
+        <button type="button" id="saveInfo">Save changes</button>
+        <p class="message" id="infoMsg" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- EVENTS AND ANNOUNCEMENTS -->
+      <div class="panel" id="tab-events" hidden>
+        <h3>Events</h3>
+        <div id="eventEditor"></div>
+        <button type="button" id="addEvent">+ Add event</button>
+
+        <h3>Announcements</h3>
+        <div id="announceEditor"></div>
+        <button type="button" id="addAnn">+ Add announcement</button>
+
+        <button type="button" id="saveEvents">Save changes</button>
+        <p class="message" id="eventsMsg" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- CALLS -->
+      <div class="panel" id="tab-calls" hidden>
+        <h3>Video call</h3>
+        <p id="callStatus"></p>
+        <label for="callTitle">Call title</label>
+        <input id="callTitle" placeholder="e.g. Midweek prayer">
+        <div class="admin-actions">
+          <button type="button" id="startCall">Start call</button>
+          <button type="button" id="joinMyCall">Join my call</button>
+          <button type="button" id="endCall" class="danger">End call</button>
+        </div>
+        <div class="admin-actions">
+          <button type="button" id="copyInvite">Copy invite link</button>
+          <button type="button" id="waInvite">Invite on WhatsApp</button>
+        </div>
+        <p class="message" id="callAdminMsg" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- POSTS -->
+      <div class="panel" id="tab-posts" hidden>
+        <h3>Community posts</h3>
+        <div id="adminPosts"></div>
+      </div>
+
+      <!-- PEOPLE -->
+      <div class="panel" id="tab-people" hidden>
+        <div class="admin-actions">
+          <button type="button" id="exportMembers">Export members (CSV)</button>
+          <button type="button" id="exportVisits">Export registrations (CSV)</button>
+        </div>
+        <h3>Members (<span id="memberCount">0</span>)</h3>
+        <div class="table-wrap"><table id="memberTable"></table></div>
+        <h3>Service registrations (<span id="visitCount">0</span>)</h3>
+        <div class="table-wrap"><table id="visitTable"></table></div>
+      </div>
+
+      <button type="button" id="signOut" class="danger">Sign out</button>
     </div>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
